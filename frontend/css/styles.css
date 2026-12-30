@@ -1,31 +1,29 @@
 /* ==========================================================================
-   Campus Desk — Civic Editorial Design System
-   Warm archival daylight palette, hairline rules, zero gradients/glassmorphism.
-   Typography: Newsreader (display), IBM Plex Sans (UI), IBM Plex Mono (data/IDs).
+   Campus Desk — Modern Indigo Theme
    ========================================================================== */
-
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap");
 :root {
   /* Surfaces */
-  --bg-canvas: #F6F4EF;
+  --bg-canvas: #F4F6FB;
   --bg-surface: #FFFFFF;
-  --bg-subtle: #EFECE4;
-  --bg-hover: #F9F8F4;
+  --bg-subtle: #EEF1F8;
+  --bg-hover: #F8F9FD;
 
   /* Ink */
-  --ink-primary: #1C1F24;
-  --ink-secondary: #555C66;
-  --ink-muted: #767D87;
+  --ink-primary: #141A2E;
+  --ink-secondary: #4A5270;
+  --ink-muted: #6B7390;
 
   /* Rules / Borders */
-  --border: #D9D4C7;
-  --border-light: #E8E3D9;
-  --border-strong: #B8B1A1;
+  --border: #E1E5F0;
+  --border-light: #EBEEF6;
+  --border-strong: #CBD1E3;
 
   /* Institutional Accent (Forest Pine) */
-  --accent: #1E4D40;
-  --accent-hover: #15392F;
-  --accent-tint: #E9F1EE;
-  --accent-border: #B9CFC7;
+  --accent: #4F46E5;
+  --accent-hover: #4338CA;
+  --accent-tint: #EEF0FF;
+  --accent-border: #C7CBFA;
 
   /* Semantic Status & Priority Palette */
   --high-ink: #9E2A2B;
@@ -45,15 +43,15 @@
   --ok-border: #B5DAC4;
 
   /* Typography */
-  --font-display: "Newsreader", Georgia, "Times New Roman", serif;
-  --font-sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
   /* Geometry */
-  --radius-sm: 2px;
-  --radius-md: 4px;
+  --radius-sm: 10px;
+  --radius-md: 16px;
   --container-max: 1200px;
-  --topbar-height: 60px;
+  --topbar-height: 68px;
 }
 
 *,
@@ -1295,3 +1293,70 @@ h3 {
     display: none;
   }
 }
+
+/* ==========================================================================
+   Theme polish
+   ========================================================================== */
+:root {
+  --shadow-sm: 0 1px 2px rgba(20, 26, 46, 0.05), 0 4px 14px rgba(20, 26, 46, 0.05);
+  --shadow-md: 0 10px 30px rgba(79, 70, 229, 0.12);
+  --gradient: linear-gradient(135deg, #4F46E5 0%, #7C3AED 100%);
+}
+
+body {
+  background-image: radial-gradient(900px 420px at 0% 0%, rgba(99, 102, 241, 0.13), transparent 70%),
+    radial-gradient(800px 400px at 100% 0%, rgba(168, 85, 247, 0.10), transparent 70%);
+  background-repeat: no-repeat;
+}
+
+h1, .page-title { font-weight: 800; letter-spacing: -0.03em; }
+h2, .brand-name { font-weight: 700; }
+
+.topbar {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 1px 12px rgba(20, 26, 46, 0.05);
+}
+
+.nav-link { border-radius: 999px; padding: 7px 16px; }
+.nav-link.active { background: var(--gradient); border-color: transparent; color: #fff; }
+.nav-link.active:hover { background: var(--gradient); color: #fff; }
+.health-pill, .badge, .attachment-chip { border-radius: 999px; }
+
+.sheet { box-shadow: var(--shadow-sm); overflow: hidden; }
+.input, .select, .textarea { padding: 11px 13px; }
+.input:focus, .select:focus, .textarea:focus { box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.15); }
+.file-drop { border-width: 2px; padding: 18px; }
+
+.btn { font-weight: 600; transition: all 150ms ease; }
+.btn-primary { background: var(--gradient); box-shadow: 0 4px 12px rgba(79, 70, 229, 0.28); }
+.btn-primary:hover:not(:disabled) { background: var(--gradient); transform: translateY(-1px); box-shadow: var(--shadow-md); }
+
+.rail-note { border-left-width: 4px; border-radius: var(--radius-sm); }
+
+.ledger-strip { gap: 12px; background: transparent; border: 0; overflow: visible; }
+.ledger-strip .ledger-cell {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--accent);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+.ledger-value { font-size: 1.9rem; }
+
+.bar-track, .confidence-bar { border-radius: 999px; }
+.bar-track { height: 9px; }
+.confidence-bar { height: 6px; }
+.bar-fill, .confidence-fill { border-radius: 999px; }
+
+.data-table th { background: var(--bg-hover); }
+.data-table tbody tr:hover { background: var(--accent-tint); }
+
+.tab-btn { font-weight: 600; }
+.tab-btn.active { border-bottom-width: 3px; }
+
+.drawer { box-shadow: -20px 0 50px rgba(20, 26, 46, 0.18); visibility: hidden; transition: transform 220ms ease, visibility 220ms; }
+.drawer.open { visibility: visible; }
+.toast { box-shadow: var(--shadow-md); }
+
+.sheet-header { flex-wrap: wrap; }
