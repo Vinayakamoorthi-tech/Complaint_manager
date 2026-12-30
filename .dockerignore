@@ -1,0 +1,47 @@
+# Version control & CI metadata
+.git/
+.gitignore
+.github/
+
+# Python caches & virtual environments
+**/__pycache__/
+**/*.py[cod]
+**/*$py.class
+*.egg-info/
+.venv/
+venv/
+env/
+
+# Test & dev-only files (keep ml/preprocess.py and ml/models/ for runtime!)
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+backend/tests/
+ml/dataset/
+ml/train_model.py
+ml/evaluate_model.py
+
+# Secrets & local environment files
+.env
+.env.*
+!.env.example
+
+# Runtime uploads & local databases
+backend/uploads/
+*.db
+*.sqlite
+*.sqlite3
+mysql-data/
+db_data/
+
+# Logs, docs, IDE & OS clutter
+*.log
+logs/
+README.md
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
