@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Track Complaint — Campus Desk</title>
+    <link rel="icon" type="image/svg+xml" href="../images/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../css/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="../index.html">
+          <img class="brand-mark" src="../images/favicon.svg" alt="" />
+          <span class="brand-text">
+            <span class="brand-name">Campus Desk</span>
+            <span class="brand-sub">Facilities &amp; Services</span>
+          </span>
+        </a>
+
+        <nav class="nav-links" aria-label="Primary">
+          <a class="nav-link" href="../index.html">File Report</a>
+          <a class="nav-link active" href="track.html">Track Status</a>
+          <a class="nav-link" href="login.html">Staff Sign In</a>
+        </nav>
+
+        <div class="topbar-meta">
+          <span id="health-pill" class="health-pill" title="Backend service status">
+            <span class="health-dot"></span>
+            <span id="health-label">Checking…</span>
+          </span>
+        </div>
+      </div>
+    </header>
+
+    <main class="page page-narrow">
+      <div class="page-header">
+        <div>
+          <p class="eyebrow">Verified Lookup</p>
+          <h1>Track complaint status</h1>
+          <p class="page-subtitle">
+            Enter your tracking ID and the email address used when filing the report.
+            Only matching records are displayed.
+          </p>
+        </div>
+      </div>
+
+      <section class="sheet" style="margin-bottom: 24px;">
+        <div class="sheet-body">
+          <div id="track-error" class="banner banner-error hidden" role="alert"></div>
+
+          <form id="track-form" class="lookup-form" novalidate>
+            <div class="field">
+              <label for="complaint_id">Complaint ID</label>
+              <input
+                class="input mono"
+                id="complaint_id"
+                name="complaint_id"
+                type="text"
+                required
+                placeholder="CMP-20261230-A1B2C3D4"
+              />
+            </div>
+
+            <div class="field">
+              <label for="email">Verified Email</label>
+              <input
+                class="input"
+                id="email"
+                name="email"
+                type="email"
+                required
+                placeholder="name@college.edu"
+                autocomplete="email"
+              />
+            </div>
+
+            <button id="track-btn" class="btn btn-primary" type="submit">Check Status</button>
+          </form>
+        </div>
+      </section>
+
+      <section id="result-sheet" class="sheet hidden" aria-live="polite">
+        <div class="sheet-header">
+          <div>
+            <div id="res-id" class="mono" style="font-size: 0.82rem; color: var(--accent); font-weight: 600;"></div>
+            <h2 id="res-title" style="margin-top: 2px;"></h2>
+          </div>
+          <span id="res-status"></span>
+        </div>
+
+        <div class="sheet-body">
+          <div class="kv-grid" style="border-top: 0; padding-top: 0; margin-bottom: 24px;">
+            <div>
+              <div class="kv-label">Category</div>
+              <div id="res-category" class="kv-value"></div>
+            </div>
+            <div>
+              <div class="kv-label">Priority</div>
+              <div id="res-priority" class="kv-value"></div>
+            </div>
+            <div>
+              <div class="kv-label">Assigned Department</div>
+              <div id="res-department" class="kv-value"></div>
+            </div>
+            <div>
+              <div class="kv-label">Filed On</div>
+              <div id="res-created" class="kv-value mono" style="font-size: 0.84rem;"></div>
+            </div>
+          </div>
+
+          <div style="border-top: 1px solid var(--border-light); padding-top: 20px;">
+            <h3 style="margin-bottom: 14px;">Status History</h3>
+            <div id="res-timeline"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-inner">
+        <span>Campus Desk · Public Status Verification</span>
+        <a href="../index.html">File a new complaint →</a>
+      </div>
+    </footer>
+
+    <script type="module" src="../js/track.js"></script>
+  </body>
+</html>

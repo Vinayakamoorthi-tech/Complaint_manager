@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Staff Sign In — Campus Desk</title>
+    <link rel="icon" type="image/svg+xml" href="../images/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../css/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="../index.html">
+          <img class="brand-mark" src="../images/favicon.svg" alt="" />
+          <span class="brand-text">
+            <span class="brand-name">Campus Desk</span>
+            <span class="brand-sub">Facilities &amp; Services</span>
+          </span>
+        </a>
+
+        <nav class="nav-links" aria-label="Primary">
+          <a class="nav-link" href="../index.html">File Report</a>
+          <a class="nav-link" href="track.html">Track Status</a>
+          <a class="nav-link active" href="login.html">Staff Sign In</a>
+        </nav>
+
+        <div class="topbar-meta">
+          <span id="health-pill" class="health-pill" title="Backend service status">
+            <span class="health-dot"></span>
+            <span id="health-label">Checking…</span>
+          </span>
+        </div>
+      </div>
+    </header>
+
+    <main class="page page-auth">
+      <div style="margin-bottom: 22px;">
+        <p class="eyebrow">Internal Operations</p>
+        <h1>Admin &amp; Staff Sign In</h1>
+        <p class="page-subtitle">
+          Restricted to facilities administrators and department staff. Students do not need an
+          account to submit or track complaints.
+        </p>
+      </div>
+
+      <section class="sheet">
+        <form id="login-form" novalidate>
+          <div class="sheet-body">
+            <div id="login-error" class="banner banner-error hidden" role="alert"></div>
+
+            <div class="field" style="margin-bottom: 16px;">
+              <label for="email">Work Email</label>
+              <input
+                class="input"
+                id="email"
+                name="email"
+                type="email"
+                required
+                placeholder="admin@college.edu"
+                autocomplete="username"
+              />
+            </div>
+
+            <div class="field">
+              <label for="password">Password</label>
+              <input
+                class="input"
+                id="password"
+                name="password"
+                type="password"
+                required
+                placeholder="Enter password"
+                autocomplete="current-password"
+              />
+            </div>
+          </div>
+
+          <div class="sheet-footer">
+            <a href="../index.html" class="field-help">← Public filing desk</a>
+            <button id="login-btn" class="btn btn-primary" type="submit">Sign In</button>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-inner">
+        <span>Campus Desk · Authorized Personnel Only</span>
+        <span class="mono">JWT Session · Clears on Tab Close</span>
+      </div>
+    </footer>
+
+    <script type="module" src="../js/login.js"></script>
+  </body>
+</html>

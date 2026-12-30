@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Campus Desk — File a Complaint</title>
+    <link rel="icon" type="image/svg+xml" href="images/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="index.html">
+          <img class="brand-mark" src="images/favicon.svg" alt="" />
+          <span class="brand-text">
+            <span class="brand-name">Campus Desk</span>
+            <span class="brand-sub">Facilities &amp; Services</span>
+          </span>
+        </a>
+
+        <nav class="nav-links" aria-label="Primary">
+          <a class="nav-link active" href="index.html">File Report</a>
+          <a class="nav-link" href="pages/track.html">Track Status</a>
+          <a class="nav-link" href="pages/login.html">Staff Sign In</a>
+        </nav>
+
+        <div class="topbar-meta">
+          <span id="health-pill" class="health-pill" title="Backend service status">
+            <span class="health-dot"></span>
+            <span id="health-label">Checking…</span>
+          </span>
+        </div>
+      </div>
+    </header>
+
+    <main class="page">
+      <div class="filing-layout">
+        <!-- Orientation Rail -->
+        <aside class="rail">
+          <p class="eyebrow">Public Intake · No Account Required</p>
+          <h1>Report a campus issue.</h1>
+          <p class="rail-lead">
+            Describe the maintenance, electrical, network, or cleanliness issue directly below.
+            Our classifier assigns a category, priority level, and responsible department on submission
+            and issues a tracking ID immediately.
+          </p>
+
+          <h3>Routing Directory</h3>
+          <div id="routing-directory" class="directory"></div>
+
+          <p class="rail-note">
+            Keep your tracking ID and email address handy to verify progress later on
+            <a href="pages/track.html">Track Status</a>. Submissions with low classification
+            confidence are automatically flagged for manual facilities review.
+          </p>
+        </aside>
+
+        <!-- Filing Form Sheet -->
+        <section id="form-sheet" class="sheet" aria-labelledby="form-heading">
+          <div class="sheet-header">
+            <h2 id="form-heading">New Complaint Docket</h2>
+            <span class="field-help mono">All fields required except photo</span>
+          </div>
+
+          <form id="complaint-form" novalidate>
+            <div class="sheet-body">
+              <div id="form-error" class="banner banner-error hidden" role="alert"></div>
+
+              <div class="form-grid">
+                <div class="field">
+                  <label for="student_name">Student Name</label>
+                  <input
+                    class="input"
+                    id="student_name"
+                    name="student_name"
+                    type="text"
+                    required
+                    minlength="2"
+                    maxlength="120"
+                    placeholder="e.g., Asha Kumar"
+                    autocomplete="name"
+                  />
+                </div>
+
+                <div class="field">
+                  <label for="student_email">
+                    <span>Email Address</span>
+                    <span class="label-hint">Used to verify tracking</span>
+                  </label>
+                  <input
+                    class="input"
+                    id="student_email"
+                    name="student_email"
+                    type="email"
+                    required
+                    maxlength="255"
+                    placeholder="name@college.edu"
+                    autocomplete="email"
+                  />
+                </div>
+
+                <div class="field">
+                  <label for="student_department">Academic Department</label>
+                  <input
+                    class="input"
+                    id="student_department"
+                    name="student_department"
+                    type="text"
+                    required
+                    minlength="2"
+                    maxlength="100"
+                    placeholder="e.g., Computer Science"
+                  />
+                </div>
+
+                <div class="field">
+                  <label for="location">Location on Campus</label>
+                  <input
+                    class="input"
+                    id="location"
+                    name="location"
+                    type="text"
+                    required
+                    minlength="2"
+                    maxlength="200"
+                    placeholder="e.g., Block A, Lab 204"
+                  />
+                </div>
+
+                <div class="field field-full">
+                  <label for="title">Summary Title</label>
+                  <input
+                    class="input"
+                    id="title"
+                    name="title"
+                    type="text"
+                    required
+                    minlength="3"
+                    maxlength="200"
+                    placeholder="Brief headline (e.g., Projector power outlet dead in Seminar Hall)"
+                  />
+                </div>
+
+                <div class="field field-full">
+                  <label for="description">
+                    <span>Issue Description</span>
+                    <span class="label-hint mono" id="desc-counter">0 / 5000</span>
+                  </label>
+                  <textarea
+                    class="textarea"
+                    id="description"
+                    name="description"
+                    required
+                    minlength="5"
+                    maxlength="5000"
+                    placeholder="Explain what happened, who is affected, and whether there is an immediate safety or exam impact."
+                  ></textarea>
+                  <span class="field-help">
+                    Specific details help the classifier assign the right priority and department.
+                  </span>
+                </div>
+
+                <div class="field field-full">
+                  <label for="image">
+                    <span>Supporting Photo</span>
+                    <span class="label-hint">Optional · PNG, JPG, WEBP · max 5 MB</span>
+                  </label>
+
+                  <input
+                    class="sr-only"
+                    id="image"
+                    name="image"
+                    type="file"
+                    accept=".png,.jpg,.jpeg,.webp,image/png,image/jpeg,image/webp"
+                  />
+
+                  <label id="file-drop" class="file-drop" for="image">
+                    <span class="file-drop-info">
+                      <strong>Choose a photo</strong> or drag and drop it here
+                    </span>
+                    <span class="btn btn-secondary btn-sm" aria-hidden="true">Browse</span>
+                  </label>
+
+                  <div id="file-selected" class="file-selected hidden">
+                    <span id="file-name" class="mono"></span>
+                    <button id="file-remove" type="button" class="btn btn-ghost btn-sm">Remove</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="sheet-footer">
+              <span class="field-help">No login required · Verified via email on lookup</span>
+              <button id="submit-btn" class="btn btn-primary" type="submit">Submit Report</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- Receipt Sheet (shown after submission) -->
+        <section id="receipt-sheet" class="sheet hidden" aria-live="polite">
+          <div class="sheet-header">
+            <div>
+              <p class="eyebrow" style="margin-bottom: 2px;">Submission Recorded</p>
+              <h2>Filing Receipt</h2>
+            </div>
+            <span id="receipt-status"></span>
+          </div>
+
+          <div class="sheet-body">
+            <div id="receipt-review-note" class="banner banner-warn hidden">
+              This classification fell below the confidence threshold and has been flagged for
+              manual review by the facilities administrator.
+            </div>
+
+            <div class="receipt-id-bar">
+              <div>
+                <div class="kv-label">Tracking ID</div>
+                <div id="receipt-id" class="receipt-id"></div>
+              </div>
+              <button id="copy-id-btn" class="btn btn-secondary btn-sm" type="button">Copy ID</button>
+            </div>
+
+            <div class="kv-grid">
+              <div>
+                <div class="kv-label">Predicted Category</div>
+                <div id="receipt-category" class="kv-value"></div>
+                <div class="confidence-bar">
+                  <div id="receipt-cat-bar" class="confidence-fill"></div>
+                </div>
+                <div id="receipt-cat-conf" class="field-help mono" style="margin-top: 4px;"></div>
+              </div>
+
+              <div>
+                <div class="kv-label">Predicted Priority</div>
+                <div id="receipt-priority" class="kv-value"></div>
+                <div class="confidence-bar">
+                  <div id="receipt-pri-bar" class="confidence-fill"></div>
+                </div>
+                <div id="receipt-pri-conf" class="field-help mono" style="margin-top: 4px;"></div>
+              </div>
+
+              <div>
+                <div class="kv-label">Routed Department</div>
+                <div id="receipt-department" class="kv-value"></div>
+              </div>
+
+              <div>
+                <div class="kv-label">Filed At</div>
+                <div id="receipt-time" class="kv-value mono" style="font-size: 0.85rem;"></div>
+              </div>
+
+              <div id="receipt-image-row" class="hidden">
+                <div class="kv-label">Attachment Stored</div>
+                <div id="receipt-image" class="kv-value mono" style="font-size: 0.82rem;"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="sheet-footer">
+            <button id="new-report-btn" class="btn btn-secondary" type="button">
+              File Another Report
+            </button>
+            <a id="track-now-link" class="btn btn-primary" href="pages/track.html">
+              Track This Report
+            </a>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-inner">
+        <span>Campus Desk · Smart Complaint Classification &amp; Resolution System</span>
+        <span class="mono">Direct Student Intake · Admin/Staff Portal</span>
+      </div>
+    </footer>
+
+    <script type="module" src="js/submit.js"></script>
+  </body>
+</html>
