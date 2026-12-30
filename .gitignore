@@ -1,0 +1,52 @@
+# Python bytecode & caches
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+.eggs/
+build/
+dist/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Testing & linting caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Environment variables & secrets (never commit real credentials)
+.env
+.env.*
+!.env.example
+
+# Runtime complaint image uploads
+backend/uploads/*
+!backend/uploads/.gitkeep
+
+# Local databases & volume data
+*.db
+*.sqlite
+*.sqlite3
+*.sql.gz
+mysql-data/
+db_data/
+
+# Logs
+*.log
+logs/
+
+# IDE & OS files
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+desktop.ini
